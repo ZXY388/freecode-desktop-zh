@@ -1526,5 +1526,8 @@
  "Ember isn’t available in your region.": "Ember 在你所在的区域不可用。",
  "We couldn’t confirm your region for Ember.": "无法确认你所在的区域，Ember 暂不可用。",
  "Checking available models…": "正在检查可用模型…",
- "Couldn’t refresh available models.": "无法刷新可用模型。"
+ "Couldn’t refresh available models.": "无法刷新可用模型。",
+ "Creating worktree…": "正在创建工作树…",
+ "Opening chat…": "正在打开对话…",
+ "% of files": "% 文件"
 }
