@@ -1526,7 +1526,13 @@
  "Ask before actions without a matching permission rule.": "没有匹配权限规则的操作会先询问。",
  "Auto-approve": "自动批准",
  "Approve tools when Bob’s safety rules allow. Protected actions still require approval.": "在 Bob 的安全规则允许时自动批准工具调用；受保护的操作仍需批准。",
- "Ask before running tools that Bob has not already approved.": "运行 Bob 尚未批准的工具前询问。"
+ "Ask before running tools that Bob has not already approved.": "运行 Bob 尚未批准的工具前询问。",
+ "What should we build in": "想在",
+ "Add other providers": "添加其他提供商",
+ "Ember isn’t available in your region.": "Ember 在你所在的区域不可用。",
+ "We couldn’t confirm your region for Ember.": "无法确认你所在的区域，Ember 暂不可用。",
+ "Checking available models…": "正在检查可用模型…",
+ "Couldn’t refresh available models.": "无法刷新可用模型。"
 };
 
   var SKIP_SEL = [
@@ -1569,6 +1575,14 @@
     var trail = raw.match(/\s*$/)[0];
     var core = raw.slice(lead.length, raw.length - trail.length);
     if (!core) return;
+    // 首屏标题 "What should we build in <项目>?" 的结尾问号是独立文本节点
+    if (core === '?') {
+      var p0 = node.parentNode;
+      if (p0 && p0.nodeType === 1 && p0.closest('.starter-heading')) {
+        node.nodeValue = lead + ' 里构建什么？' + trail;
+      }
+      return;
+    }
     var zh = lookup(core);
     if (!zh || zh === core) return;
     var parent = node.parentNode;

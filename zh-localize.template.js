@@ -46,6 +46,14 @@
     var trail = raw.match(/\s*$/)[0];
     var core = raw.slice(lead.length, raw.length - trail.length);
     if (!core) return;
+    // 首屏标题 "What should we build in <项目>?" 的结尾问号是独立文本节点
+    if (core === '?') {
+      var p0 = node.parentNode;
+      if (p0 && p0.nodeType === 1 && p0.closest('.starter-heading')) {
+        node.nodeValue = lead + ' 里构建什么？' + trail;
+      }
+      return;
+    }
     var zh = lookup(core);
     if (!zh || zh === core) return;
     var parent = node.parentNode;
