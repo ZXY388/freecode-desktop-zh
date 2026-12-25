@@ -1,0 +1,18 @@
+{
+  "name": "freecode-desktop-zh",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Freecode 桌面版简体中文汉化（运行时 DOM 翻译层）与中文语音听写（SenseVoiceSmall Q4_K_M）补丁",
+  "license": "MIT",
+  "scripts": {
+    "build": "node zh-build.cjs",
+    "apply": "node install-zh.cjs",
+    "restore": "node restore-zh.cjs",
+    "dictation": "node patch-dictation.cjs",
+    "check": "node check-status.cjs",
+    "check:list": "node check-status.cjs --list"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+backup-freecode/
+*.log
+*-out.txt
+missing-ui.txt
+*.wav
+.DS_Store
+Thumbs.db
