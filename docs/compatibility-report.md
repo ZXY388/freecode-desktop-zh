@@ -9,7 +9,7 @@
 | 补丁 | 修改/新增的文件 | 具体位置 |
 | --- | --- | --- |
 | 界面汉化 | `dist/index.html`、`local.html`、`cloud.html`、`profile-menu.html`、`rail-overlay.html` | 在 `</head>` 前插入一行 `<script src="./zh-localize.js" defer></script>` |
-| 界面汉化 | `dist/zh-localize.js`（新增） | 运行时 DOM 翻译层，含 1468 条词典 |
+| 界面汉化 | `dist/zh-localize.js`（新增） | 运行时 DOM 翻译层，含 1565 条词典 |
 | 界面汉化 | `desktop/main.cjs` | 菜单 `label`、托盘菜单、若干 `dialog` 的 `message/detail/buttons` 文案 |
 | 中文听写 | `desktop/dictation.cjs` | 模型常量块、worker 启动参数、录音上限（32 s → 30 s） |
 | 中文听写 | `desktop/dictation-worker.mjs` | 读取模型路径与语言参数，传入 `{ language, task: 'transcribe' }` |
@@ -23,7 +23,7 @@
 | --- | --- | --- |
 | HTML 注入次数 | 统计 5 个页面中 `zh-localize.js` 出现次数 | 各 1 次 |
 | 注入与构建一致 | 比较 `dist/zh-localize.js` 与仓库构建产物 | 完全一致 |
-| 词典重复键 / 空译文 | 逐行扫描 JSON 原始键 + 值校验 | 0 / 0（1468 条） |
+| 词典重复键 / 空译文 | 逐行扫描 JSON 原始键 + 值校验 | 0 / 0（1565 条） |
 | 主进程中文化 | 检查中文菜单与对话框标记 | 4/4 命中 |
 | 听写关键标记 | 模型文件名/revision、`dictationLanguage`、worker 参数、30 s 上限、worker `language` 选项、Apple Speech `locale` | 6/6 命中 |
 | 模型缓存 | 检查 `%APPDATA%\freecode-desktop\dictation\` | 仅 `ff8f085a…-SenseVoiceSmall-Q4_K_M.gguf`，145,738,304 字节，与预期一致 |
@@ -40,7 +40,7 @@
 | 指标 | 数值 |
 | --- | --- |
 | 候选英文字符串 | 1707 条 |
-| 已收录进词典 | 1296 条 |
+| 已收录进词典 | 1297 条 |
 | 未收录 | 411 条 |
 | 其中：示例提示词文件（`PluginSettings-*.js`） | 约 238 条 |
 | 其中：非提示词候选 | 约 173 条 |

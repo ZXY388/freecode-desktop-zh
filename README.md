@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 ![Freecode Desktop](https://img.shields.io/badge/Freecode%20Desktop-0.1.0--rc.2035-6c5ce7?style=flat-square)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey?style=flat-square)
-![Dictionary](https://img.shields.io/badge/%E8%AF%8D%E5%85%B8-1468%20%E6%9D%A1-00b894?style=flat-square)
+![Dictionary](https://img.shields.io/badge/%E8%AF%8D%E5%85%B8-1565%20%E6%9D%A1-00b894?style=flat-square)
 ![Model](https://img.shields.io/badge/SenseVoiceSmall-Q4__K__M%20%C2%B7%20139%20MiB-0984e3?style=flat-square)
 
 </div>
@@ -27,8 +27,8 @@
 
 ## 效果一览
 
-- **1468 条**界面词典，覆盖按钮、菜单、设置项、状态提示、错误与对话框文案。
-- 对打包 JS 做粗提取（1707 条英文字符串候选）后，已收录 **1296 条**；其余未收录的约 170 条非提示词候选主要是 HTTP 头、图标名、产品/品牌名和第三方插件描述（示例提示词文件不计入）。
+- **1565 条**界面词典，覆盖按钮、菜单、设置项、状态提示、错误与对话框文案。
+- 对打包 JS 做粗提取（1707 条英文字符串候选）后，已收录 **1297 条**；其余未收录的 172 条非提示词候选主要是 HTTP 头、图标名、产品/品牌名和第三方插件描述（示例提示词文件不计入）。
 - 中文听写实测（应用自带 transcribe-cpp + 真实模型）：
   - 7.32 秒中文语音 → “你好，请帮我检查一下这个项目的代码，然后修复登录页面的问题”（加载 0.32 s，识别 1.35 s）
   - 9.93 秒中文语音 → “请帮我优化数据库查询，把首页加载速度提升30%，然后更新一下项目的配置文件”（加载 0.23 s，识别 0.32 s）
@@ -106,7 +106,7 @@ node check-status.cjs      # 自检：确认两项补丁都已就绪
 | 检查项 | 结果 |
 | --- | --- |
 | 5 个 HTML 页面中 `zh-localize.js` 注入次数 | 各 1 次，无重复注入（安装脚本会先移除旧标签再插入） |
-| 词典重复键 / 空译文 | 0 / 0（共 1468 条） |
+| 词典重复键 / 空译文 | 0 / 0（共 1565 条） |
 | 两组补丁修改的文件 | 汉化：5 个 HTML、`dist/zh-localize.js`、`main.cjs` 菜单与对话框行；听写：`dictation.cjs`、`dictation-worker.mjs`、`main.cjs` 的 `locale` 行——互不覆盖 |
 | 同时安装后语法检查 | `zh-localize.js`、`dictation.cjs`、`dictation-worker.mjs`、`main.cjs` 全部通过 `node --check` |
 | 听写补丁幂等性 | 对已打补丁的文件重复运行 → 全部跳过；从原始备份全新打补丁 → 产出与已安装文件一致（换行风格按原文件保留） |
@@ -155,7 +155,7 @@ node restore-zh.cjs
 freecode-desktop-zh/
 ├─ zh-localize.js            # 构建产物：运行时翻译层（已随仓库提供）
 ├─ zh-localize.template.js   # 翻译层模板（占位符 __DICT__）
-├─ zh-dict.json              # 词典：1468 条英文 → 中文
+├─ zh-dict.json              # 词典：1565 条英文 → 中文
 ├─ zh-build.cjs              # 模板 + 词典 → zh-localize.js
 ├─ install-zh.cjs            # 安装界面汉化（备份原始文件、注入 5 个页面、汉化主进程菜单）
 ├─ patch-dictation.cjs       # 安装中文听写补丁（SenseVoiceSmall Q4_K_M）
