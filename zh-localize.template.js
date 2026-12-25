@@ -25,6 +25,13 @@
 
   var ATTRS = ['placeholder', 'aria-label', 'title'];
 
+  // 这些文案出现在普通 div/span 里（不在 CHROME_SEL 语义元素内），但确属界面文案，
+  // 按精确全文匹配放行；仍受 SKIP_SEL（代码/终端/输入区/正文）保护。
+  var SAFE_ANYWHERE = [
+    'Edit', 'View', 'Projects', 'Support', 'Browse templates',
+    'or build in', 'a project', 'Describe what you want to build', 'Toggle Full Screen'
+  ];
+
   function lookup(text) {
     if (!text) return '';
     if (Object.prototype.hasOwnProperty.call(DICT, text)) return DICT[text];
@@ -40,11 +47,11 @@
     var core = raw.slice(lead.length, raw.length - trail.length);
     if (!core) return;
     var zh = lookup(core);
-    if (!zh) return;
+    if (!zh || zh === core) return;
     var parent = node.parentNode;
     if (!parent || parent.nodeType !== 1) return;
     if (parent.closest(SKIP_SEL)) return;
-    if (!parent.closest(CHROME_SEL)) return;
+    if (!parent.closest(CHROME_SEL) && SAFE_ANYWHERE.indexOf(core) < 0) return;
     node.nodeValue = lead + zh + trail;
   }
 
@@ -53,7 +60,7 @@
     var raw = el.getAttribute(name);
     if (!raw) return;
     var zh = lookup(raw);
-    if (!zh) return;
+    if (!zh || zh === raw) return;
     if (name !== 'placeholder') {
       if (el.closest(SKIP_SEL)) return;
       if (!el.closest(CHROME_SEL) && !el.matches('input, textarea')) return;
@@ -81,12 +88,27 @@
     translateElement(root);
   }
 
+  // 标题栏菜单按钮把标签拆成了 <span>首字母</span>+其余文字（给 Alt+E 的字母加下划线），
+  // 精确匹配永远命中不了，这里按 data-menu 整段改写。
+  var MENUBAR = { edit: '编辑', view: '视图' };
+
+  function translateMenuBar() {
+    var items = document.querySelectorAll('button[data-menu]');
+    for (var i = 0; i < items.length; i++) {
+      var el = items[i];
+      var zh = MENUBAR[el.getAttribute('data-menu')];
+      if (!zh || el.textContent === zh) continue;
+      el.textContent = zh;
+    }
+  }
+
   function start() {
     document.documentElement.lang = 'zh-CN';
     if (/freecode/i.test(document.title) && /make something/i.test(document.title)) {
       document.title = 'Freecode — 动手创造';
     }
     translateTree(document.body);
+    translateMenuBar();
     var observer = new MutationObserver(function (mutations) {
       for (var i = 0; i < mutations.length; i++) {
         var m = mutations[i];
@@ -102,6 +124,7 @@
           translateAttr(m.target, m.attributeName);
         }
       }
+      translateMenuBar();
     });
     observer.observe(document.documentElement, {
       childList: true, subtree: true, characterData: true,

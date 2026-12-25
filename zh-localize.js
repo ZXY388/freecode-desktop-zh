@@ -1472,7 +1472,42 @@
  "Your browser blocked cookies for this private preview iframe. Open it in a new tab to view it directly.": "你的浏览器阻止了此私密预览 iframe 的 Cookie，请在新标签页中直接打开查看。",
  "Install the downloaded package, open Freecode from your app menu, and sign in with the same account.": "安装下载的软件包，从应用菜单打开 Freecode，并使用同一账号登录。",
  "This chat runs in a cloud sandbox. Download its files, then choose New project in the sidebar and open the folder.": "此对话在云端沙盒中运行。请下载其文件，然后在侧边栏选择“新建项目”并打开该文件夹。",
- "This chat runs in a cloud sandbox. To work on files on your computer, choose New project in the sidebar and open your folder.": "此对话在云端沙盒中运行。如需处理电脑上的文件，请在侧边栏选择“新建项目”并打开你的文件夹。"
+ "This chat runs in a cloud sandbox. To work on files on your computer, choose New project in the sidebar and open your folder.": "此对话在云端沙盒中运行。如需处理电脑上的文件，请在侧边栏选择“新建项目”并打开你的文件夹。",
+ "or build in": "或在",
+ "a project": "项目中构建",
+ "Choose a project": "选择项目",
+ "Chat without a project, or build in": "不选项目直接聊天，或在",
+ "Toggle Full Screen": "切换全屏",
+ "Support": "支持",
+ "Browse templates": "浏览模板",
+ "Describe what you want to build": "描述你想构建的内容",
+ "Set instructions for Freecode’s funded models.": "为 Freecode 提供的模型设置指令。",
+ "While a turn is running": "对话进行中时",
+ "Queue follow-ups or steer the current turn.": "将后续消息排队，或引导当前对话。",
+ "Steer": "引导",
+ "Multiple chats per project": "每个项目的多对话",
+ "Choose which projects can use multiple chats.": "选择哪些项目可以使用多对话。",
+ "Local only": "仅本地",
+ "Context usage": "上下文用量",
+ "Show the context meter and optional token counts after each turn.": "每轮对话后显示上下文用量条和可选的 token 计数。",
+ "Meter only": "仅用量条",
+ "Show changed files after each turn.": "每轮对话后显示更改的文件。",
+ "Checking usage": "正在检查用量",
+ "All usage & limits": "全部用量与限制",
+ "One-time allowance": "一次性额度",
+ "Promo allowance": "活动额度",
+ "Allowance used": "已用额度",
+ "Invite friends": "邀请好友",
+ "Chat": "对话",
+ "Workspace": "工作区",
+ "Open side chat": "打开侧边对话",
+ "Focus composer": "聚焦输入框",
+ "Toggle projects sidebar": "切换项目侧边栏",
+ "Toggle workspace panel": "切换工作区面板",
+ "Toggle terminal": "切换终端",
+ "Open settings": "打开设置",
+ "Open keyboard shortcuts": "打开键盘快捷键",
+ "Show “Coding with Freecode” on your Discord profile while the app is open. Your projects stay private.": "在应用打开期间，在你的 Discord 个人资料上显示“使用 Freecode 编码”。你的项目保持私密。"
 };
 
   var SKIP_SEL = [
@@ -1494,6 +1529,13 @@
 
   var ATTRS = ['placeholder', 'aria-label', 'title'];
 
+  // 这些文案出现在普通 div/span 里（不在 CHROME_SEL 语义元素内），但确属界面文案，
+  // 按精确全文匹配放行；仍受 SKIP_SEL（代码/终端/输入区/正文）保护。
+  var SAFE_ANYWHERE = [
+    'Edit', 'View', 'Projects', 'Support', 'Browse templates',
+    'or build in', 'a project', 'Describe what you want to build', 'Toggle Full Screen'
+  ];
+
   function lookup(text) {
     if (!text) return '';
     if (Object.prototype.hasOwnProperty.call(DICT, text)) return DICT[text];
@@ -1509,11 +1551,11 @@
     var core = raw.slice(lead.length, raw.length - trail.length);
     if (!core) return;
     var zh = lookup(core);
-    if (!zh) return;
+    if (!zh || zh === core) return;
     var parent = node.parentNode;
     if (!parent || parent.nodeType !== 1) return;
     if (parent.closest(SKIP_SEL)) return;
-    if (!parent.closest(CHROME_SEL)) return;
+    if (!parent.closest(CHROME_SEL) && SAFE_ANYWHERE.indexOf(core) < 0) return;
     node.nodeValue = lead + zh + trail;
   }
 
@@ -1522,7 +1564,7 @@
     var raw = el.getAttribute(name);
     if (!raw) return;
     var zh = lookup(raw);
-    if (!zh) return;
+    if (!zh || zh === raw) return;
     if (name !== 'placeholder') {
       if (el.closest(SKIP_SEL)) return;
       if (!el.closest(CHROME_SEL) && !el.matches('input, textarea')) return;
@@ -1550,12 +1592,27 @@
     translateElement(root);
   }
 
+  // 标题栏菜单按钮把标签拆成了 <span>首字母</span>+其余文字（给 Alt+E 的字母加下划线），
+  // 精确匹配永远命中不了，这里按 data-menu 整段改写。
+  var MENUBAR = { edit: '编辑', view: '视图' };
+
+  function translateMenuBar() {
+    var items = document.querySelectorAll('button[data-menu]');
+    for (var i = 0; i < items.length; i++) {
+      var el = items[i];
+      var zh = MENUBAR[el.getAttribute('data-menu')];
+      if (!zh || el.textContent === zh) continue;
+      el.textContent = zh;
+    }
+  }
+
   function start() {
     document.documentElement.lang = 'zh-CN';
     if (/freecode/i.test(document.title) && /make something/i.test(document.title)) {
       document.title = 'Freecode — 动手创造';
     }
     translateTree(document.body);
+    translateMenuBar();
     var observer = new MutationObserver(function (mutations) {
       for (var i = 0; i < mutations.length; i++) {
         var m = mutations[i];
@@ -1571,6 +1628,7 @@
           translateAttr(m.target, m.attributeName);
         }
       }
+      translateMenuBar();
     });
     observer.observe(document.documentElement, {
       childList: true, subtree: true, characterData: true,

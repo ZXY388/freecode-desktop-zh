@@ -68,6 +68,7 @@ const edits = [
   ["label: 'Reload'", "label: '重新加载'"],
   ["label: 'Force Reload'", "label: '强制重新加载'"],
   ["label: 'Toggle Developer Tools'", "label: '切换开发者工具'"],
+  ["{ role: 'togglefullscreen' }", "{ role: 'togglefullscreen', label: '切换全屏' }"],
   ["{ ...editMenu, label: 'Edit' }", "{ ...editMenu, label: '编辑' }"],
   ["label: 'Quit freecode'", "label: '退出 freecode'"],
   ["process.platform === 'win32' ? 'Exit' : 'Quit'", "process.platform === 'win32' ? '退出' : '退出'"],
